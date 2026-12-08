@@ -1,0 +1,37 @@
+[package]
+name = "lavcode-gui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Lavcode Linux 版 GUI 壳：Tauri 2 + Vite/TypeScript/Svelte 5 前端"
+
+[lib]
+name = "lavcode_gui_lib"
+# 桌面端只需 rlib；mobile 目标才需要 staticlib/cdylib（本项目暂不支持移动端）。
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+tauri = { version = "2.13", features = [] }
+tauri-plugin-clipboard-manager = "2.5"
+lavcode-core = { path = "../core" }
+lavcode-sync = { path = "../sync" }
+serde = { workspace = true }
+serde_json.workspace = true
+chrono.workspace = true
+# 敏感凭据（WebDAV 密码 / GitHub token）存系统凭据库（架构决策 §4，不落盘明文）。
+keyring = "4.2"
+# GitHub OAuth 设备码登录（device code / token 轮询）。
+reqwest.workspace = true
+# 启动自动解锁：随机 vault 密钥生成（OS CSPRNG）。
+rand.workspace = true
+# 新建条目：键值对 Id 生成（对齐 core 的 Guid 策略）。
+uuid.workspace = true
+# SecretString::expose_secret 的 trait 作用域需要直接依赖（DTO 提取用户名/判断密码非空）。
+secrecy.workspace = true
+# e2e 集成测试（tests/e2e_vault_webdav.rs：core 加密 → sync WebDAV → 解密
+# 的全链路验证）需要异步运行时；仅测试目标使用。
+[dev-dependencies]
+tokio.workspace = true

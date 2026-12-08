@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"主窗口默认能力：仅核心 API；剪贴板等敏感能力按页面需要逐项添加","local":true,"windows":["main"],"permissions":["core:default","clipboard-manager:allow-write-text"]}}

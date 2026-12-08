@@ -1,0 +1,19 @@
+[package]
+name = "lavcode-sync"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Lavcode Linux 版同步层：文件级 SyncBackend 抽象、WebDAV / GitHub 后端、保守冲突策略"
+
+[dependencies]
+async-trait.workspace = true
+base64.workspace = true
+reqwest.workspace = true
+secrecy.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+mockito.workspace = true
+tokio.workspace = true

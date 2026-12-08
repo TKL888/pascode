@@ -1,0 +1,10 @@
+{
+  "name": "vault-verify",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "LAVCODE2 容器格式的独立验证脚本（Node.js + hash-wasm），不属于 Rust workspace",
+  "dependencies": {
+    "hash-wasm": "^4.12.0"
+  }
+}

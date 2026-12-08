@@ -1,0 +1,20 @@
+/target
+
+# 前端构建产物与依赖
+node_modules/
+dist/
+
+# 本地工具/会话产物
+.atomcode/
+
+# 本地环境与日志
+.env
+.env.*
+*.log
+
+# 密码箱文件（真实数据在 ~/.local/share/lavcode/，这里只保留测试样例）
+*.lc
+*.lc2
+!testdata/*.lc
+!testdata/*.lc2
+settings.json

@@ -1,0 +1,21 @@
+[package]
+name = "lavcode-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Lavcode Linux 版核心层：密码箱数据模型、加密与解密、密码生成器"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+secrecy.workspace = true
+rand.workspace = true
+argon2.workspace = true
+aes-gcm.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+zxcvbn.workspace = true
+
+[dev-dependencies]
+getrandom.workspace = true

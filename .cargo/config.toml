@@ -1,0 +1,8 @@
+# crates.io 国内镜像加速（实测直连 static.crates.io 仅 ~1.3 KB/s，RsProxy ~80 KB/s 且稳定）。
+# 仅影响本工作区的 cargo 命令；删除本文件即回退官方源。
+# 完整性：所有依赖校验和已锁定在 Cargo.lock，镜像提供相同字节内容，不影响校验。
+[source.crates-io]
+replace-with = "rsproxy-sparse"
+
+[source.rsproxy-sparse]
+registry = "sparse+https://rsproxy.cn/index/"
